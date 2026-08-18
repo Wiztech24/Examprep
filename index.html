@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamPrep | Practice & Projected Questions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font-family:Inter,Arial,sans-serif}.nav{height:68px;background:#fff;border-bottom:1px solid #e6eaf1;display:flex;align-items:center;justify-content:space-between;padding:0 max(4%,30px);position:sticky;top:0;z-index:5}.logo{font-size:25px;font-weight:900}.logo span{color:#315efb}.nav-actions{display:flex;gap:8px}.nav-btn{background:transparent;border:0;padding:10px 15px;border-radius:9px;font-weight:700;color:#667085;cursor:pointer}.nav-btn.active{background:#edf2ff;color:#315efb}main{width:min(1120px,92%);margin:auto}.page{display:none;padding:36px 0 70px}.page.active{display:block}.hidden{display:none!important}.hero{text-align:center;padding:30px 10px}.badge{display:inline-block;padding:7px 11px;border-radius:999px;background:#edf2ff;color:#315efb;font-size:12px;font-weight:800;letter-spacing:.8px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.04;margin:18px 0}.hero h1 span{color:#315efb}.hero p{max-width:680px;margin:auto;color:#667085;font-size:18px;line-height:1.6}.setup-grid,.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1000px;margin:20px auto}.card{background:#fff;border:1px solid #e7ebf2;border-radius:18px;padding:25px;box-shadow:0 12px 35px rgba(23,32,51,.06)}label{display:block;font-weight:750;font-size:14px;margin:16px 0 7px}input,select,textarea{width:100%;border:1px solid #d9dfeb;border-radius:10px;padding:12px 13px;font:inherit;background:#fff;outline:none}input:focus,select:focus,textarea:focus{border-color:#315efb;box-shadow:0 0 0 3px #315efb18}.check-row{display:flex;align-items:center;gap:8px}.check-row input{width:auto}.primary,.secondary,.danger{border:0;border-radius:10px;padding:12px 17px;font-weight:800;cursor:pointer}.primary{background:#315efb;color:#fff}.secondary{background:#e9eef8;color:#172033}.danger{background:#ffe9e9;color:#bd2929}.big{width:100%;padding:15px;margin-top:20px;font-size:16px}.info-card h3{margin-top:0}.info-card p{line-height:1.55;color:#4d5a70}.notice{margin-top:20px;background:#fff7df;border:1px solid #f2df9e;padding:13px;border-radius:10px;font-size:13px;line-height:1.5}.quiz-top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 15px}.muted{color:#667085}.timer{background:#fff;border:1px solid #e2e7ef;padding:11px 15px;border-radius:10px;font-weight:900;min-width:82px;text-align:center}.timer.warning{color:#bd2929}.bar{height:7px;background:#dfe5ef;border-radius:99px;overflow:hidden;margin-bottom:18px}.bar div{height:100%;background:#315efb;width:0;transition:.2s}.question-card{max-width:900px;margin:auto}.topic{font-size:13px;font-weight:800;color:#315efb;text-transform:uppercase;letter-spacing:.7px}.question-card h2{font-size:clamp(21px,3vw,30px);line-height:1.4}.option{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:#f8faff;border:2px solid #e1e7f0;border-radius:12px;padding:16px;margin:11px 0;cursor:pointer;font-weight:650}.option.selected{border-color:#315efb;background:#edf2ff}.option input{width:auto;margin-top:3px;accent-color:#315efb}.quiz-controls{max-width:900px;margin:17px auto;display:flex;justify-content:space-between}.result{text-align:center;max-width:650px;margin:auto}.result h1{font-size:65px;margin:15px 0 5px;color:#315efb}.percent{font-size:25px;font-weight:900}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}.stats div{background:#f7f9fc;padding:15px;border-radius:12px}.stats b{display:block;font-size:25px}.stats span{font-size:12px;color:#667085}.review-card{max-width:900px;margin:20px auto}.review-item{padding:16px;border-radius:12px;background:#f7f9fc;margin:10px 0;border-left:5px solid #bd2929;line-height:1.55}.review-item.ok{border-left-color:#18a564}.admin-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:20px}.admin-head h1{margin:10px 0 5px;font-size:38px}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.import-btn{display:inline-flex;align-items:center;cursor:pointer}.import-btn input{display:none}.bank-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.bank-head input{max-width:240px}.q-row{padding:15px 0;border-bottom:1px solid #e8ebf1}.q-row:last-child{border-bottom:0}.q-row h4{margin:0 0 7px}.q-meta{font-size:12px;color:#315efb;font-weight:750}.q-actions{margin-top:10px;display:flex;gap:7px}.q-actions button{padding:7px 10px;border:0;border-radius:7px;cursor:pointer}.form-buttons{display:flex;gap:8px;margin-top:10px}@media(max-width:800px){.setup-grid,.admin-grid{grid-template-columns:1fr}.admin-head{align-items:flex-start;flex-direction:column}.bank-head{align-items:flex-start;flex-direction:column}.bank-head input{max-width:none}.nav{padding:0 4%}.nav-actions{gap:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav class="nav">
+    <div class="logo">Exam<span>Prep</span></div>
+    <div class="nav-actions">
+      <button class="nav-btn active" data-page="practice">Practice</button>
+      <button class="nav-btn" data-page="admin">Admin</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="practicePage" class="page active">
+      <div id="setupView">
+        <div class="hero">
+          <div class="badge">🎓 EXAM PRACTICE PLATFORM</div>
+          <h1>Practise smarter.<br><span>Prepare with confidence.</span></h1>
+          <p>Choose your course, topic and number of questions. Questions are shuffled automatically.</p>
+        </div>
+        <div class="setup-grid">
+          <div class="card">
+            <label>Course</label>
+            <select id="courseSelect"></select>
+            <label>Topic</label>
+            <select id="topicSelect"></select>
+            <label>Questions</label>
+            <select id="countSelect">
+              <option value="10">10 questions</option>
+              <option value="20">20 questions</option>
+              <option value="50">50 questions</option>
+              <option value="100">100 questions</option>
+            </select>
+            <label class="check-row"><input id="timerToggle" type="checkbox" checked> Use exam timer</label>
+            <button id="startBtn" class="primary big">Start Practice →</button>
+          </div>
+          <div class="card info-card">
+            <h3>How it works</h3>
+            <p>1. Select a course and topic.</p>
+            <p>2. Answer the multiple-choice questions.</p>
+            <p>3. Submit when finished or let the timer end.</p>
+            <p>4. See your score, corrections and explanations.</p>
+            <div class="notice">⚠️ “Projected” questions are practice predictions based on your study material. They are not guaranteed exam questions.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quizView" class="hidden">
+        <div class="quiz-top">
+          <div>
+            <div class="muted" id="quizCourse"></div>
+            <strong id="quizProgress"></strong>
+          </div>
+          <div id="timer" class="timer">20:00</div>
+        </div>
+        <div class="bar"><div id="barFill"></div></div>
+        <div class="card question-card">
+          <div class="topic" id="quizTopic"></div>
+          <h2 id="quizQuestion"></h2>
+          <div id="optionList"></div>
+        </div>
+        <div class="quiz-controls">
+          <button id="prevBtn" class="secondary">← Previous</button>
+          <button id="nextBtn" class="primary">Next →</button>
+        </div>
+      </div>
+
+      <div id="resultView" class="hidden">
+        <div class="card result">
+          <div class="badge">TEST COMPLETE</div>
+          <h1 id="resultScore"></h1>
+          <div id="resultPercent" class="percent"></div>
+          <p id="resultMessage"></p>
+          <div class="stats">
+            <div><b id="correctCount">0</b><span>Correct</span></div>
+            <div><b id="wrongCount">0</b><span>Wrong</span></div>
+            <div><b id="skipCount">0</b><span>Skipped</span></div>
+          </div>
+          <button id="againBtn" class="primary big">Take Another Test</button>
+        </div>
+        <div class="card review-card">
+          <h2>Answer Review</h2>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminPage" class="page">
+      <div class="admin-head">
+        <div>
+          <div class="badge">ADMIN DASHBOARD</div>
+          <h1>Question Bank</h1>
+          <p class="muted">Add, edit, delete and export your practice questions.</p>
+        </div>
+        <div class="admin-actions">
+          <button id="exportBtn" class="secondary">Export JSON</button>
+          <label class="import-btn secondary">Import JSON<input id="importInput" type="file" accept=".json"></label>
+          <button id="resetBtn" class="danger">Reset Sample Bank</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="card">
+          <h2 id="formTitle">Add Question</h2>
+          <input type="hidden" id="editId">
+          <label>Course</label><input id="qCourse" placeholder="e.g. GET 202 — Engineering Materials">
+          <label>Topic</label><input id="qTopic" placeholder="e.g. Corrosion">
+          <label>Question</label><textarea id="qText" rows="4" placeholder="Type the question..."></textarea>
+          <label>Option A</label><input id="optA">
+          <label>Option B</label><input id="optB">
+          <label>Option C</label><input id="optC">
+          <label>Option D</label><input id="optD">
+          <label>Correct answer</label>
+          <select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+          <label>Explanation</label><textarea id="qExplanation" rows="3" placeholder="Explain why the answer is correct..."></textarea>
+          <div class="form-buttons"><button id="saveQuestion" class="primary">Save Question</button><button id="cancelEdit" class="secondary hidden">Cancel Edit</button></div>
+        </div>
+
+        <div class="card">
+          <div class="bank-head">
+            <h2>All Questions <span id="bankCount"></span></h2>
+            <input id="searchInput" placeholder="Search questions...">
+          </div>
+          <div id="questionTable"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const KEY="examprep_question_bank_v2";
+const sampleBank=[{"id": "q1", "course": "GET 202 — Engineering Materials", "topic": "Atomic Structure", "q": "Which of the following is the smallest unit of an element that retains its chemical properties?", "options": ["Atom", "Crystal", "Grain", "Alloy"], "answer": 0, "explanation": "An atom is the smallest unit of an element that retains the chemical properties of that element."}, {"id": "q2", "course": "GET 202 — Engineering Materials", "topic": "Crystal Structure", "q": "A solid that lacks long-range periodic atomic order is called:", "options": ["Crystalline", "Amorphous", "Single crystal", "Polycrystalline"], "answer": 1, "explanation": "Amorphous solids lack long-range periodic atomic arrangement."}, {"id": "q3", "course": "GET 202 — Engineering Materials", "topic": "Polymers", "q": "What is the fundamental repeating unit from which a polymer is formed?", "options": ["Monomer", "Alloy", "Grain", "Ceramic"], "answer": 0, "explanation": "Polymers are produced by linking many monomer units together."}, {"id": "q4", "course": "GET 202 — Engineering Materials", "topic": "Corrosion", "q": "Corrosion is best defined as:", "options": ["Strengthening of a metal", "Deterioration caused by chemical or electrochemical interaction with the environment", "Heat treatment", "Mechanical polishing"], "answer": 1, "explanation": "Corrosion is the deterioration of a material, especially a metal, due to chemical or electrochemical interaction with its environment."}, {"id": "q5", "course": "GET 202 — Engineering Materials", "topic": "Ceramics", "q": "Which bioactive calcium phosphate ceramic closely resembles the mineral phase of natural bone?", "options": ["Alumina", "Hydroxyapatite", "Silicon carbide", "Borosilicate"], "answer": 1, "explanation": "Hydroxyapatite is chemically similar to the mineral component of natural bone."}, {"id": "q6", "course": "Strength of Materials", "topic": "Torsion", "q": "For a solid circular shaft of diameter d, the polar moment of inertia J is:", "options": ["πd⁴/32", "πd⁴/64", "πd³/16", "πd²/4"], "answer": 0, "explanation": "For a solid circular section, J = πd⁴/32."}, {"id": "q7", "course": "Strength of Materials", "topic": "Torsion", "q": "The angle of twist of a uniform circular shaft is given by:", "options": ["θ = TL/JG", "θ = JG/TL", "θ = TLG/J", "θ = TG/JL"], "answer": 0, "explanation": "The torsion relation gives θ = TL/(JG)."}, {"id": "q8", "course": "Strength of Materials", "topic": "Bending", "q": "Which equation is the basic flexure or bending equation?", "options": ["T/J = τ/r", "M/I = σ/y", "P/A = V/L", "τ = Gγ"], "answer": 1, "explanation": "The flexure relation is M/I = σ/y = E/R."}, {"id": "q9", "course": "Thermodynamics", "topic": "Basic Concepts", "q": "A pure substance is one that has:", "options": ["Only one phase", "A fixed chemical composition throughout its mass", "Only liquid properties", "No phase changes"], "answer": 1, "explanation": "A pure substance has a fixed chemical composition, even if it exists in more than one phase."}, {"id": "q10", "course": "Thermodynamics", "topic": "First Law", "q": "The first law of thermodynamics is primarily a statement of:", "options": ["Conservation of energy", "Conservation of momentum", "Newton's third law", "Conservation of volume"], "answer": 0, "explanation": "The first law expresses conservation of energy."}, {"id": "q11", "course": "Applied Electricity", "topic": "Ohm's Law", "q": "Ohm's law for a constant-resistance conductor is:", "options": ["V = IR", "P = I/R", "I = VR", "R = VI"], "answer": 0, "explanation": "Ohm's law states V = IR."}, {"id": "q12", "course": "Applied Electricity", "topic": "Power", "q": "The electrical power absorbed by a resistor can be calculated using:", "options": ["P = VI", "P = V/I", "P = I/V", "P = R/I"], "answer": 0, "explanation": "Electrical power is P = VI. For a resistor, P can also be I²R or V²/R."}];
+let bank=loadBank(), quiz=[], answers=[], current=0, seconds=0, timerId=null;
+
+const $=id=>document.getElementById(id);
+function loadBank(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)&&x.length?x:sampleBank}catch(e){return sampleBank}}
+function saveBank(){localStorage.setItem(KEY,JSON.stringify(bank))}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function courses(){return [...new Set(bank.map(x=>x.course))].sort()}
+function refreshSetup(){
+  const c=$("courseSelect"), old=c.value;
+  c.innerHTML=courses().map(x=>`<option>${esc(x)}</option>`).join("");
+  if(courses().includes(old)) c.value=old;
+  refreshTopics();
+}
+function refreshTopics(){
+  const c=$("courseSelect").value;
+  const ts=["All Topics",...new Set(bank.filter(x=>x.course===c).map(x=>x.topic))];
+  $("topicSelect").innerHTML=ts.map(x=>`<option>${esc(x)}</option>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function showPage(name){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ $(name+"Page").classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page===name));
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("courseSelect").onchange=refreshTopics;
+
+$("startBtn").onclick=()=>{
+ const c=$("courseSelect").value,t=$("topicSelect").value;
+ let pool=bank.filter(x=>x.course===c&&(t==="All Topics"||x.topic===t));
+ const n=Math.min(+$("countSelect").value,pool.length);
+ if(!n)return alert("There are no questions for this selection.");
+ quiz=shuffle(pool).slice(0,n);answers=Array(n).fill(null);current=0;
+ seconds=n*120; if($("timerToggle").checked) timerId=setInterval(tick,1000); else {$("timer").textContent="No timer";clearInterval(timerId)}
+ $("setupView").classList.add("hidden");$("resultView").classList.add("hidden");$("quizView").classList.remove("hidden");
+ renderQuestion();tick();
+};
+function tick(){
+ if(!$("timerToggle").checked)return;
+ const m=Math.floor(seconds/60).toString().padStart(2,"0"),s=(seconds%60).toString().padStart(2,"0");
+ $("timer").textContent=`${m}:${s}`;$("timer").classList.toggle("warning",seconds<=60);
+ if(seconds<=0){finish();return} seconds--;
+}
+function renderQuestion(){
+ const q=quiz[current];$("quizCourse").textContent=q.course;
+ $("quizProgress").textContent=`Question ${current+1} of ${quiz.length}`;
+ $("quizTopic").textContent=q.topic;$("quizQuestion").textContent=q.q;
+ $("barFill").style.width=`${(current+1)/quiz.length*100}%`;
+ $("optionList").innerHTML=q.options.map((o,i)=>`
+ <label class="option ${answers[current]===i?"selected":""}">
+ <input type="radio" name="opt" ${answers[current]===i?"checked":""}>
+ <span><b>${String.fromCharCode(65+i)}.</b> ${esc(o)}</span></label>`).join("");
+ document.querySelectorAll(".option").forEach((el,i)=>el.onclick=()=>{answers[current]=i;renderQuestion()});
+ $("prevBtn").disabled=current===0;
+ $("nextBtn").textContent=current===quiz.length-1?"Submit Exam ✓":"Next →";
+}
+$("prevBtn").onclick=()=>{if(current){current--;renderQuestion()}};
+$("nextBtn").onclick=()=>{if(current<quiz.length-1){current++;renderQuestion()}else finish()};
+function finish(){
+ clearInterval(timerId);
+ let score=quiz.reduce((s,q,i)=>s+(answers[i]===q.answer?1:0),0);
+ let skipped=answers.filter(x=>x===null).length,wrong=quiz.length-score-skipped,p=Math.round(score/quiz.length*100);
+ $("resultScore").textContent=`${score} / ${quiz.length}`;$("resultPercent").textContent=`${p}%`;
+ $("correctCount").textContent=score;$("wrongCount").textContent=wrong;$("skipCount").textContent=skipped;
+ $("resultMessage").textContent=p>=80?"Excellent work!":p>=60?"Good effort — keep practising.":"Keep studying and try the test again.";
+ $("reviewList").innerHTML=quiz.map((q,i)=>{
+ const ok=answers[i]===q.answer;
+ return `<div class="review-item ${ok?"ok":""}"><b>${i+1}. ${esc(q.q)}</b><br>Your answer: ${answers[i]===null?"Not answered":esc(q.options[answers[i]])}<br>Correct answer: <b>${esc(q.options[q.answer])}</b><br><small>${esc(q.explanation)}</small></div>`
+ }).join("");
+ $("quizView").classList.add("hidden");$("resultView").classList.remove("hidden");
+}
+$("againBtn").onclick=()=>{$("resultView").classList.add("hidden");$("setupView").classList.remove("hidden")};
+
+// Admin
+function renderBank(){
+ const term=$("searchInput").value.toLowerCase();const list=bank.filter(q=>(q.q+" "+q.course+" "+q.topic).toLowerCase().includes(term));
+ $("bankCount").textContent=`(${bank.length})`;
+ $("questionTable").innerHTML=list.length?list.map(q=>`<div class="q-row">
+ <div class="q-meta">${esc(q.course)} · ${esc(q.topic)}</div><h4>${esc(q.q)}</h4>
+ <div class="q-actions"><button class="secondary" onclick="editQ('${q.id}')">Edit</button><button class="danger" onclick="deleteQ('${q.id}')">Delete</button></div>
+ </div>`).join(""):"<p class='muted'>No questions found.</p>";
+}
+function clearForm(){
+ ["qCourse","qTopic","qText","optA","optB","optC","optD","qExplanation"].forEach(id=>$(id).value="");
+ $("qAnswer").value="0";$("editId").value="";$("formTitle").textContent="Add Question";$("saveQuestion").textContent="Save Question";$("cancelEdit").classList.add("hidden");
+}
+$("saveQuestion").onclick=()=>{
+ const data={id:$("editId").value||"q_"+Date.now(),course:$("qCourse").value.trim(),topic:$("qTopic").value.trim(),q:$("qText").value.trim(),options:[$("optA").value.trim(),$("optB").value.trim(),$("optC").value.trim(),$("optD").value.trim()],answer:+$("qAnswer").value,explanation:$("qExplanation").value.trim()};
+ if(!data.course||!data.topic||!data.q||data.options.some(x=>!x))return alert("Please fill every question field.");
+ const idx=bank.findIndex(x=>x.id===data.id);if(idx>=0)bank[idx]=data;else bank.push(data);saveBank();refreshSetup();renderBank();clearForm();alert("Question saved.");
+};
+window.editQ=id=>{
+ const q=bank.find(x=>x.id===id);if(!q)return;
+ $("editId").value=q.id;$("qCourse").value=q.course;$("qTopic").value=q.topic;$("qText").value=q.q;
+ ["optA","optB","optC","optD"].forEach((id,i)=>$(id).value=q.options[i]);
+ $("qAnswer").value=q.answer;$("qExplanation").value=q.explanation;$("formTitle").textContent="Edit Question";$("saveQuestion").textContent="Update Question";$("cancelEdit").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+window.deleteQ=id=>{if(confirm("Delete this question?")){bank=bank.filter(x=>x.id!==id);saveBank();refreshSetup();renderBank()}};
+$("cancelEdit").onclick=clearForm;
+$("searchInput").oninput=renderBank;
+$("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(bank,null,2)],{type:"application/json"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download="examprep-question-bank.json";a.click();URL.revokeObjectURL(a.href);
+};
+$("importInput").onchange=e=>{
+ const file=e.target.files[0];if(!file)return;const r=new FileReader();
+ r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data))throw 0;bank=data.map((q,i)=>({...q,id:q.id||"import_"+Date.now()+"_"+i}));saveBank();refreshSetup();renderBank();alert("Question bank imported.")}catch(_){alert("Invalid JSON question bank.")}};
+ r.readAsText(file);
+};
+$("resetBtn").onclick=()=>{if(confirm("Reset to the built-in sample question bank?")){bank=sampleBank;saveBank();refreshSetup();renderBank();clearForm()}};
+refreshSetup();renderBank();
+</script>
+</body>
+</html>
